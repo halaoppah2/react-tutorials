@@ -1,29 +1,52 @@
 import { createRoot } from 'react-dom/client'
+import { useState } from 'react';
+import App from './App';
 
-const myelement = (
+// A simple component to greet a user
+export function Greeting({ name, age }) {
+  return (
+    <h2>Hello, {name}! You are {age} years old.</h2>
+  );
+}
 
-  <>
-    <table border='1'>
-      <tr>
-        <th>Firstname</th>
-        <th>Lastname</th>
-      </tr>
+// A simple component to display a list of fruits
+const fruitsList = ['Apple', 'Banana', 'Cherry'];
 
-      <tr>
-        <td>John</td>
-        <td>Doe</td>
-      </tr>
+export function Fruits() {
+  return (
+    <ul>
+      {fruitsList.map((fruit) => (
+        <li key={fruit}>{fruit}</li>
+      ))}
+    </ul>
+  );
+}
 
-    </table>
+//counter component
+export function Counter() {
+  //state variable
+  const [count, setCount] = useState(0);
 
-    <p>My name is Enoch Oppah, a level 400 student studying Information Technology at the University of Cape Coast. </p>
+  return (
+    <>
+      <button onClick={() => setCount(count + 1)}>
+        Count: {count}
+      </button>
+      
+      <p>You clicked {count}</p>
+    </>
+  );
+}
 
-  </>
-);
 
 createRoot(document.getElementById('root')).render(
-
-  myelement
-
+  //put it in a fragment
+  <>
+    <App />
+    <Greeting name="Oppah" age={25} />
+    <Fruits />
+    <Counter />
+    
+  </>
 
 )
